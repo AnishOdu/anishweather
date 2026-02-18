@@ -8,6 +8,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
+.menu-bar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.menu-bar:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
+
+
 * {
     margin: 0;
     padding: 0;
@@ -103,6 +125,9 @@ body {
 </head>
 
 <body>
+<div class="menu-bar" onclick="goBack()">
+    ⬅ Previous Page
+</div>
 
 <div class="container">
     <h2>Weather App</h2>
@@ -126,6 +151,15 @@ body {
 </div>
 
 <script>
+function goBack() {
+    if (document.referrer !== "") {
+        window.history.back();
+    } else {
+        alert("No previous page found.");
+    }
+}
+
+
 async function getWeather() {
     const city = document.getElementById("cityInput").value;
     const apiKey = "ee89392aa8e3ab7f97783d75e43b96c3";
