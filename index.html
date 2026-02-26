@@ -125,9 +125,7 @@ body {
 </head>
 
 <body>
-<div class="menu-bar" onclick="goBack()">
-    ⬅ Previous Page
-</div>
+
 
 <div class="container">
     <h2>Weather App</h2>
@@ -151,13 +149,7 @@ body {
 </div>
 
 <script>
-function goBack() {
-    if (document.referrer !== "") {
-        window.history.back();
-    } else {
-        alert("No previous page found.");
-    }
-}
+
 
 
 async function getWeather() {
@@ -218,3 +210,4 @@ function changeBackground(weather) {
 
 </body>
 </html>
+
